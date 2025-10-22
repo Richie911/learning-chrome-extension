@@ -1,0 +1,128 @@
+<!-- Individual Lesson Section Template -->
+<section class="lesson-section fade-in" id="lesson-{{LESSON_NUMBER}}">
+    <!-- Collapsible Header -->
+    <div class="collapsible-header" role="button" tabindex="0" aria-expanded="true" aria-controls="lesson-{{LESSON_NUMBER}}-content">
+        <h2>
+            <span class="section-icon">{{LESSON_ICON}}</span>
+            Lesson {{LESSON_NUMBER}}: {{LESSON_TITLE}}
+        </h2>
+        <span class="collapsible-toggle">▼</span>
+    </div>
+
+    <!-- Collapsible Content -->
+    <div class="collapsible-content" id="lesson-{{LESSON_NUMBER}}-content">
+        <!-- Lesson Objective -->
+        <div class="callout info">
+            <h4>🎯 Objective</h4>
+            <p>{{LESSON_OBJECTIVE}}</p>
+        </div>
+
+        <!-- Engage Section (Hook) -->
+        <div class="engage-section">
+            <h3>🔥 Let's Get Started</h3>
+            {{ENGAGE_CONTENT}}
+        </div>
+
+        <!-- Explanation Section -->
+        <div class="explanation-section">
+            <h3>📖 Core Concepts</h3>
+            {{EXPLANATION_CONTENT}}
+        </div>
+
+        <!-- Visual Aid / SVG Diagram -->
+        <div class="svg-container">
+            <h3>Visual Aid: {{DIAGRAM_TITLE}}</h3>
+            <svg viewBox="0 0 800 600" aria-label="{{DIAGRAM_DESCRIPTION}}" role="img">
+                <!-- AI will inject SVG code here -->
+                {{SVG_CONTENT}}
+            </svg>
+            <p class="svg-caption">{{DIAGRAM_CAPTION}}</p>
+        </div>
+
+        <!-- Key Points Callout -->
+        <div class="callout success">
+            <h4>🔑 Key Takeaways</h4>
+            <ul>
+                {{KEY_POINTS}}
+            </ul>
+        </div>
+
+        <!-- Practice Activity -->
+        <div class="practice-activity">
+            <h3>✍️ Practice Activity</h3>
+            {{PRACTICE_ACTIVITY}}
+
+            <!-- Show Answer Button (Optional) -->
+            <button class="btn btn-outline show-answer-btn">Show Answer</button>
+            <div class="hidden-answer" style="display: none;">
+                <div class="callout success">
+                    <h4>Solution</h4>
+                    {{PRACTICE_ANSWER}}
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Quiz -->
+        <div class="quiz-container">
+            <h3>🎓 Quick Check</h3>
+            {{QUIZ_QUESTIONS}}
+        </div>
+
+        <!-- Additional Resources (Optional) -->
+        <div class="resources">
+            <h4>📚 Learn More</h4>
+            <ul>
+                {{ADDITIONAL_RESOURCES}}
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Styling specific to lesson sections (if needed beyond base template) -->
+<style>
+    .engage-section {
+        background: linear-gradient(135deg, rgba(25, 118, 210, 0.05) 0%, rgba(56, 142, 60, 0.05) 100%);
+        padding: var(--space-lg);
+        border-radius: var(--radius-md);
+        margin: var(--space-lg) 0;
+    }
+
+    .explanation-section {
+        margin: var(--space-lg) 0;
+    }
+
+    .practice-activity {
+        background: var(--accent-light);
+        padding: var(--space-lg);
+        border-radius: var(--radius-md);
+        margin: var(--space-lg) 0;
+    }
+
+    .hidden-answer {
+        margin-top: var(--space-md);
+    }
+
+    .resources {
+        margin-top: var(--space-xl);
+        padding: var(--space-md);
+        background: var(--surface);
+        border-radius: var(--radius-md);
+    }
+
+    .resources ul {
+        list-style-type: none;
+        padding-left: 0;
+    }
+
+    .resources li {
+        padding: var(--space-xs) 0;
+        padding-left: var(--space-lg);
+        position: relative;
+    }
+
+    .resources li::before {
+        content: "🔗";
+        position: absolute;
+        left: 0;
+    }
+</style>
