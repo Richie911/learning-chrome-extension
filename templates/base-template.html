@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{META_DESCRIPTION}}">
+    <title>{{LESSON_TITLE}}</title>
+    <style>
+        /* ============================================
+           CSS VARIABLES - DESIGN SYSTEM
+           ============================================ */
+        :root {
+            /* Color Palette - Light Mode */
+            --primary: #1976D2;
+            --primary-dark: #1565C0;
+            --primary-light: #BBDEFB;
+            --secondary: #388E3C;
+            --secondary-dark: #2E7D32;
+            --secondary-light: #C8E6C9;
+            --accent: #F57C00;
+            --accent-light: #FFE0B2;
+            --text-primary: #212121;
+            --text-secondary: #757575;
+            --background: #FFFFFF;
+            --surface: #F5F5F5;
+            --code-bg: #F5F5F5;
+            --code-text: #37474F;
+            --border: #E0E0E0;
+            --success: #4CAF50;
+            --error: #F44336;
+            --warning: #FF9800;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --shadow-elevated: rgba(0, 0, 0, 0.2);
+
+            /* Typography */
+            --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            --font-heading: 'Georgia', serif;
+            --font-code: 'Monaco', 'Courier New', monospace;
+
+            /* Spacing Scale */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+            --space-2xl: 4rem;
+
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+
+            /* Transitions */
+            --transition-fast: 150ms ease;
+            --transition-base: 250ms ease;
+            --transition-slow: 350ms ease;
+        }
+
+        /* Dark Mode */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary: #64B5F6;
+                --primary-dark: #42A5F5;
+                --primary-light: #1E3A5F;
+                --secondary: #81C784;
+                --secondary-dark: #66BB6A;
+                --secondary-light: #2D4A2E;
+                --accent: #FFB74D;
+                --accent-light: #4A3520;
+                --text-primary: #E0E0E0;
+                --text-secondary: #B0B0B0;
+                --background: #121212;
+                --surface: #1E1E1E;
+                --code-bg: #2D2D2D;
+                --code-text: #E0E0E0;
+                --border: #333333;
+                --success: #66BB6A;
+                --error: #EF5350;
+                --warning: #FFA726;
+                --shadow: rgba(0, 0, 0, 0.3);
+                --shadow-elevated: rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        /* ============================================
+           BASE STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--background);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-md);
+        }
+
+        /* ============================================
+           TYPOGRAPHY
+           ============================================ */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            line-height: 1.2;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: var(--space-lg);
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-top: var(--space-xl);
+            margin-bottom: var(--space-md);
+            padding-bottom: var(--space-sm);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: var(--space-lg);
+            color: var(--primary);
+        }
+
+        h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-top: var(--space-md);
+        }
+
+        p {
+            margin-bottom: var(--space-md);
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        /* ============================================
+           HEADER
+           ============================================ */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-xl);
+            box-shadow: 0 4px 6px var(--shadow);
+        }
+
+        .header h1 {
+            color: white;
+            margin-bottom: var(--space-sm);
+        }
+
+        .header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: var(--space-md);
+        }
+
+        .learning-objectives {
+            background: rgba(255, 255, 255, 0.1);
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            margin-top: var(--space-md);
+        }
+
+        .learning-objectives h3 {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .learning-objectives ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .learning-objectives li {
+            padding: var(--space-xs) 0;
+            padding-left: var(--space-lg);
+            position: relative;
+        }
+
+        .learning-objectives li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            color: var(--secondary-light);
+        }
+
+        /* ============================================
+           PROGRESS TRACKER
+           ============================================ */
+        .progress-container {
+            position: sticky;
+            top: var(--space-md);
+            background: var(--surface);
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-xl);
+            box-shadow: 0 2px 4px var(--shadow);
+            z-index: 100;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+            transition: width var(--transition-slow);
+            border-radius: var(--radius-sm);
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: var(--space-sm);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* ============================================
+           CONTENT SECTIONS
+           ============================================ */
+        .overview,
+        .lesson-section,
+        .examples-section,
+        .practice-section,
+        .summary-section,
+        .glossary-section {
+            background: var(--surface);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        .section-icon {
+            display: inline-block;
+            width: 2rem;
+            height: 2rem;
+            margin-right: var(--space-sm);
+            vertical-align: middle;
+        }
+
+        /* ============================================
+           COLLAPSIBLE SECTIONS
+           ============================================ */
+        .collapsible-header {
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-md);
+            background: var(--background);
+            border-radius: var(--radius-md);
+            transition: background var(--transition-fast);
+        }
+
+        .collapsible-header:hover {
+            background: var(--primary-light);
+        }
+
+        .collapsible-toggle {
+            transition: transform var(--transition-base);
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .collapsible-header.collapsed .collapsible-toggle {
+            transform: rotate(-90deg);
+        }
+
+        .collapsible-content {
+            max-height: 10000px;
+            overflow: hidden;
+            transition: max-height var(--transition-slow);
+            padding-top: var(--space-md);
+        }
+
+        .collapsible-content.collapsed {
+            max-height: 0;
+            padding-top: 0;
+        }
+
+        /* ============================================
+           SVG CONTAINERS
+           ============================================ */
+        .svg-container {
+            background: var(--background);
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+            margin: var(--space-xl) 0;
+            text-align: center;
+            border: 2px solid var(--border);
+        }
+
+        .svg-container h3 {
+            margin-top: 0;
+            margin-bottom: var(--space-md);
+        }
+
+        .svg-container svg {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--radius-sm);
+        }
+
+        .svg-caption {
+            margin-top: var(--space-md);
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* ============================================
+           CODE BLOCKS
+           ============================================ */
+        code {
+            font-family: var(--font-code);
+            background: var(--code-bg);
+            color: var(--code-text);
+            padding: 0.2em 0.4em;
+            border-radius: var(--radius-sm);
+            font-size: 0.9em;
+        }
+
+        pre {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            overflow-x: auto;
+            margin: var(--space-md) 0;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            border-radius: 0;
+        }
+
+        /* ============================================
+           LISTS
+           ============================================ */
+        ul, ol {
+            margin-bottom: var(--space-md);
+            padding-left: var(--space-xl);
+        }
+
+        li {
+            margin-bottom: var(--space-sm);
+        }
+
+        /* ============================================
+           BLOCKQUOTES & CALLOUTS
+           ============================================ */
+        blockquote {
+            border-left: 4px solid var(--primary);
+            padding-left: var(--space-md);
+            margin: var(--space-lg) 0;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .callout {
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            margin: var(--space-md) 0;
+            border-left: 4px solid;
+        }
+
+        .callout.info {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .callout.success {
+            background: var(--secondary-light);
+            border-color: var(--secondary);
+        }
+
+        .callout.warning {
+            background: var(--accent-light);
+            border-color: var(--accent);
+        }
+
+        /* ============================================
+           QUIZ SECTION
+           ============================================ */
+        .quiz-container {
+            background: var(--background);
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+            margin: var(--space-md) 0;
+        }
+
+        .quiz-question {
+            margin-bottom: var(--space-xl);
+        }
+
+        .quiz-question h4 {
+            color: var(--primary);
+            margin-bottom: var(--space-md);
+        }
+
+        .quiz-options {
+            list-style: none;
+            padding: 0;
+        }
+
+        .quiz-option {
+            background: var(--surface);
+            padding: var(--space-md);
+            margin: var(--space-sm) 0;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border: 2px solid transparent;
+        }
+
+        .quiz-option:hover {
+            background: var(--primary-light);
+            transform: translateX(4px);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .quiz-option.correct {
+            border-color: var(--success);
+            background: var(--secondary-light);
+        }
+
+        .quiz-option.incorrect {
+            border-color: var(--error);
+            background: rgba(244, 67, 54, 0.1);
+        }
+
+        .quiz-feedback {
+            margin-top: var(--space-md);
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            display: none;
+        }
+
+        .quiz-feedback.show {
+            display: block;
+        }
+
+        .quiz-feedback.correct {
+            background: var(--secondary-light);
+            border-left: 4px solid var(--success);
+        }
+
+        .quiz-feedback.incorrect {
+            background: rgba(244, 67, 54, 0.1);
+            border-left: 4px solid var(--error);
+        }
+
+        /* ============================================
+           BUTTONS
+           ============================================ */
+        .btn {
+            display: inline-block;
+            padding: var(--space-sm) var(--space-lg);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border: none;
+            font-family: var(--font-body);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px var(--shadow);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px var(--shadow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ============================================
+           GLOSSARY
+           ============================================ */
+        .glossary-term {
+            margin-bottom: var(--space-lg);
+        }
+
+        .glossary-term dt {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: var(--space-xs);
+        }
+
+        .glossary-term dd {
+            margin-left: var(--space-lg);
+            color: var(--text-secondary);
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            text-align: center;
+            padding: var(--space-xl);
+            margin-top: var(--space-2xl);
+            border-top: 2px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .timestamp {
+            font-size: 0.9rem;
+            margin-top: var(--space-sm);
+        }
+
+        /* ============================================
+           BACK TO TOP BUTTON
+           ============================================ */
+        .back-to-top {
+            position: fixed;
+            bottom: var(--space-xl);
+            right: var(--space-xl);
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-base);
+            box-shadow: 0 4px 12px var(--shadow-elevated);
+            z-index: 1000;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-4px);
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 768px) {
+            body {
+                font-size: 16px;
+                padding: var(--space-sm);
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            h3 {
+                font-size: 1.25rem;
+            }
+
+            .header {
+                padding: var(--space-lg);
+            }
+
+            .overview,
+            .lesson-section,
+            .examples-section,
+            .practice-section,
+            .summary-section,
+            .glossary-section {
+                padding: var(--space-md);
+            }
+
+            .back-to-top {
+                bottom: var(--space-md);
+                right: var(--space-md);
+            }
+        }
+
+        /* ============================================
+           PRINT STYLES
+           ============================================ */
+        @media print {
+            body {
+                background: white;
+                color: black;
+                font-size: 12pt;
+                max-width: 100%;
+            }
+
+            .header {
+                background: white;
+                color: black;
+                border: 2px solid black;
+            }
+
+            .progress-container,
+            .back-to-top,
+            .btn {
+                display: none;
+            }
+
+            .collapsible-content {
+                max-height: none !important;
+            }
+
+            .overview,
+            .lesson-section,
+            .examples-section,
+            .practice-section,
+            .summary-section,
+            .glossary-section {
+                background: white;
+                box-shadow: none;
+                border: 1px solid #ccc;
+                page-break-inside: avoid;
+            }
+
+            a {
+                color: black;
+                text-decoration: underline;
+            }
+
+            code, pre {
+                background: #f5f5f5;
+                border: 1px solid #ddd;
+            }
+        }
+
+        /* ============================================
+           ACCESSIBILITY
+           ============================================ */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        :focus {
+            outline: 3px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn var(--transition-slow) ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" role="banner">
+        <h1>{{LESSON_TITLE}}</h1>
+        <p class="subtitle">{{LESSON_SUBTITLE}}</p>
+
+        <div class="learning-objectives">
+            <h3>Learning Objectives</h3>
+            <ul>
+                {{LEARNING_OBJECTIVES}}
+            </ul>
+        </div>
+    </header>
+
+    <!-- Progress Tracker -->
+    <div class="progress-container" role="status" aria-live="polite">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        <p class="progress-text" id="progressText">Progress: 0% Complete</p>
+    </div>
+
+    <!-- Main Content -->
+    <main role="main">
+        <!-- Overview Section -->
+        <section class="overview fade-in" id="overview">
+            <h2>📚 Overview</h2>
+            {{OVERVIEW_CONTENT}}
+        </section>
+
+        <!-- Lesson Sections -->
+        {{LESSON_SECTIONS}}
+
+        <!-- Examples Section -->
+        <section class="examples-section fade-in" id="examples">
+            <h2>💡 Examples & Case Studies</h2>
+            {{EXAMPLES_CONTENT}}
+        </section>
+
+        <!-- Practice Section -->
+        <section class="practice-section fade-in" id="practice">
+            <h2>✍️ Practice & Quiz</h2>
+            {{PRACTICE_CONTENT}}
+        </section>
+
+        <!-- Summary Section -->
+        <section class="summary-section fade-in" id="summary">
+            <h2>📝 Summary</h2>
+            {{SUMMARY_CONTENT}}
+        </section>
+
+        <!-- Glossary Section -->
+        <section class="glossary-section fade-in" id="glossary">
+            <h2>📖 Glossary</h2>
+            <dl>
+                {{GLOSSARY_CONTENT}}
+            </dl>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <p>Generated with AI Learning Tool</p>
+        <p class="timestamp">Created: {{TIMESTAMP}}</p>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop" role="button" aria-label="Back to top" tabindex="0">
+        ↑
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // ============================================
+        // PROGRESS TRACKING
+        // ============================================
+        function updateProgress() {
+            const sections = document.querySelectorAll('section');
+            const scrollPosition = window.scrollY;
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight;
+
+            const progress = (scrollPosition / (documentHeight - windowHeight)) * 100;
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+
+            progressFill.style.width = `${Math.min(progress, 100)}%`;
+            progressText.textContent = `Progress: ${Math.round(Math.min(progress, 100))}% Complete`;
+        }
+
+        window.addEventListener('scroll', updateProgress);
+
+        // ============================================
+        // COLLAPSIBLE SECTIONS
+        // ============================================
+        function initCollapsibles() {
+            const headers = document.querySelectorAll('.collapsible-header');
+
+            headers.forEach(header => {
+                header.addEventListener('click', function() {
+                    this.classList.toggle('collapsed');
+                    const content = this.nextElementSibling;
+                    content.classList.toggle('collapsed');
+                });
+
+                // Keyboard support
+                header.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.click();
+                    }
+                });
+            });
+        }
+
+        // ============================================
+        // QUIZ FUNCTIONALITY
+        // ============================================
+        function initQuiz() {
+            const quizOptions = document.querySelectorAll('.quiz-option');
+
+            quizOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const questionContainer = this.closest('.quiz-question');
+                    const options = questionContainer.querySelectorAll('.quiz-option');
+                    const feedback = questionContainer.querySelector('.quiz-feedback');
+
+                    // Remove previous selections
+                    options.forEach(opt => {
+                        opt.classList.remove('selected', 'correct', 'incorrect');
+                    });
+
+                    // Mark selected option
+                    this.classList.add('selected');
+
+                    // Check answer
+                    const isCorrect = this.dataset.correct === 'true';
+                    this.classList.add(isCorrect ? 'correct' : 'incorrect');
+
+                    // Show feedback
+                    if (feedback) {
+                        feedback.classList.remove('correct', 'incorrect');
+                        feedback.classList.add('show', isCorrect ? 'correct' : 'incorrect');
+                    }
+
+                    // Update progress
+                    updateQuizProgress();
+                });
+            });
+        }
+
+        function updateQuizProgress() {
+            const totalQuestions = document.querySelectorAll('.quiz-question').length;
+            const answeredQuestions = document.querySelectorAll('.quiz-option.selected').length;
+
+            if (totalQuestions > 0) {
+                const quizProgress = (answeredQuestions / totalQuestions) * 100;
+                console.log(`Quiz Progress: ${quizProgress}%`);
+            }
+        }
+
+        // ============================================
+        // SHOW ANSWER BUTTONS
+        // ============================================
+        function initShowAnswerButtons() {
+            const buttons = document.querySelectorAll('.show-answer-btn');
+
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    if (answer && answer.classList.contains('hidden-answer')) {
+                        answer.style.display = answer.style.display === 'none' ? 'block' : 'none';
+                        this.textContent = answer.style.display === 'none' ? 'Show Answer' : 'Hide Answer';
+                    }
+                });
+            });
+        }
+
+        // ============================================
+        // BACK TO TOP BUTTON
+        // ============================================
+        function initBackToTop() {
+            const backToTop = document.getElementById('backToTop');
+
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            });
+
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Keyboard support
+            backToTop.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    this.click();
+                }
+            });
+        }
+
+        // ============================================
+        // LOCAL STORAGE FOR PROGRESS (OPTIONAL)
+        // ============================================
+        function saveProgress() {
+            const lessonId = '{{LESSON_ID}}';
+            const progress = {
+                scrollPosition: window.scrollY,
+                answeredQuestions: Array.from(document.querySelectorAll('.quiz-option.selected')).map(el => ({
+                    questionId: el.closest('.quiz-question').id,
+                    optionId: el.dataset.optionId
+                })),
+                timestamp: new Date().toISOString()
+            };
+
+            localStorage.setItem(`lesson_progress_${lessonId}`, JSON.stringify(progress));
+        }
+
+        function loadProgress() {
+            const lessonId = '{{LESSON_ID}}';
+            const savedProgress = localStorage.getItem(`lesson_progress_${lessonId}`);
+
+            if (savedProgress) {
+                const progress = JSON.parse(savedProgress);
+
+                // Restore scroll position
+                if (progress.scrollPosition) {
+                    window.scrollTo(0, progress.scrollPosition);
+                }
+
+                // Restore quiz answers
+                if (progress.answeredQuestions) {
+                    progress.answeredQuestions.forEach(answer => {
+                        const question = document.getElementById(answer.questionId);
+                        if (question) {
+                            const option = question.querySelector(`[data-option-id="${answer.optionId}"]`);
+                            if (option) {
+                                option.click();
+                            }
+                        }
+                    });
+                }
+            }
+        }
+
+        // ============================================
+        // SMOOTH SCROLL FOR ANCHOR LINKS
+        // ============================================
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        }
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            initCollapsibles();
+            initQuiz();
+            initShowAnswerButtons();
+            initBackToTop();
+            initSmoothScroll();
+            // loadProgress(); // Uncomment to enable progress restoration
+
+            // Save progress periodically
+            // setInterval(saveProgress, 30000); // Uncomment to save every 30 seconds
+        });
+
+        // Save progress before leaving
+        window.addEventListener('beforeunload', function() {
+            // saveProgress(); // Uncomment to enable progress saving
+        });
+    </script>
+</body>
+</html>
