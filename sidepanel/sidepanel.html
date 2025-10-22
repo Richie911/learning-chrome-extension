@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Learning Assistant</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <!-- Header Section -->
+  <div class="header">
+    <div class="header-content">
+      <h1>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="header-icon">
+          <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+        </svg>
+        AI Learning Assistant
+      </h1>
+      <p class="header-subtitle">Ask questions, learn anything!</p>
+    </div>
+  </div>
+
+  <!-- AI Status Section -->
+  <div class="status-container">
+    <div class="status-indicator">
+      <div class="status-dot" id="statusDot"></div>
+      <div class="status-text-container">
+        <span class="status-text" id="statusText">Initializing...</span>
+        <span class="status-detail" id="statusDetail"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <!-- Conversation Display -->
+    <div class="conversation-container" id="conversationContainer">
+      <div class="conversation-thread" id="conversationThread">
+        <div class="welcome-message">
+          <h3>👋 Welcome!</h3>
+          <p>Ask me anything you want to learn about. I'll explain it clearly and you can ask follow-up questions!</p>
+          <div class="example-questions">
+            <p><strong>Try asking:</strong></p>
+            <button class="example-chip" data-question="Explain how photosynthesis works">🌱 How does photosynthesis work?</button>
+            <button class="example-chip" data-question="What was the Roman Empire?">🏛️ What was the Roman Empire?</button>
+            <button class="example-chip" data-question="Explain machine learning simply">🤖 What is machine learning?</button>
+            <button class="example-chip" data-question="How do airplanes fly?">✈️ How do airplanes fly?</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input Section -->
+    <div class="input-section">
+      <div class="difficulty-quick-select">
+        <label>Level:</label>
+        <button class="level-btn active" data-level="beginner" id="beginnerBtn">Beginner</button>
+        <button class="level-btn" data-level="intermediate" id="intermediateBtn">Intermediate</button>
+        <button class="level-btn" data-level="advanced" id="advancedBtn">Advanced</button>
+      </div>
+
+      <div class="input-wrapper">
+        <textarea
+          id="questionInput"
+          class="question-input"
+          placeholder="Ask me anything... (e.g., 'Explain gravity' or 'Tell me about Ancient Egypt')"
+          rows="3"
+        ></textarea>
+        <div class="input-footer">
+          <span class="char-count" id="charCount">0 / 1000</span>
+          <button class="btn btn-primary" id="askBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+            Ask
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Export Section -->
+    <!-- <div class="export-section" id="exportSection" style="display: none;">
+      <h3>📥 Export Conversation</h3>
+      <div class="export-buttons">
+        <button class="btn btn-export" id="exportHtmlBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/>
+          </svg>
+          Save as HTML
+        </button>
+        <button class="btn btn-export" id="exportPdfBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8.5 7.5c0 .83-.67 1.5-1.5 1.5H9v2H7.5V7H10c.83 0 1.5.67 1.5 1.5v1zm5 2c0 .83-.67 1.5-1.5 1.5h-2.5V7H15c.83 0 1.5.67 1.5 1.5v3zm4-3H19v1h1.5V11H19v2h-1.5V7h3v1.5z"/>
+          </svg>
+          Save as PDF
+        </button>
+        <button class="btn btn-export" id="exportDocxBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/>
+          </svg>
+          Save as DOCX
+        </button>
+      </div>
+      <button class="btn btn-secondary" id="clearChatBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+        </svg>
+        Clear Chat
+      </button>
+    </div> -->
+
+    <!-- Loading State -->
+    <div class="loading-container" id="loadingContainer" style="display: none;">
+      <div class="loading-spinner"></div>
+      <div class="loading-content">
+        <h3 class="loading-title">Thinking...</h3>
+        <p class="loading-text">Generating response</p>
+      </div>
+    </div>
+
+    <!-- Message Display -->
+    <div class="message-container" id="messageContainer" style="display: none;">
+      <div class="message" id="message">
+        <div class="message-icon" id="messageIcon"></div>
+        <div class="message-content">
+          <h4 class="message-title" id="messageTitle"></h4>
+          <p class="message-text" id="messageText"></p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
